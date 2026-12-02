@@ -1149,13 +1149,35 @@ static LRESULT CALLBACK MainProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
     return DefWindowProc(hwnd, msg, wp, lp);
 }
 
+/* Janela inicial cabe na tela (o CF-27 tem 800x600): no maximo 90% da area util, centralizada.
+ * Maximizar continua no botao da barra de titulo. */
+static void fit_window(int *x, int *y, int *w, int *h)
+{
+    RECT wa;
+    int aw, ah;
+
+    if (!SystemParametersInfo(SPI_GETWORKAREA, 0, &wa, 0)) {
+        wa.left = wa.top = 0;
+        wa.right = GetSystemMetrics(SM_CXSCREEN);
+        wa.bottom = GetSystemMetrics(SM_CYSCREEN);
+    }
+    aw = wa.right - wa.left;
+    ah = wa.bottom - wa.top;
+    if (*w > aw * 9 / 10) *w = aw * 9 / 10;
+    if (*h > ah * 9 / 10) *h = ah * 9 / 10;
+    if (*w < 320) *w = 320;
+    if (*h < 240) *h = 240;
+    *x = wa.left + (aw - *w) / 2;
+    *y = wa.top + (ah - *h) / 2;
+}
+
 int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmd, int show)
 {
     WNDCLASS wc;
     MSG msg;
     HWND old;
     const char *err;
-    int w, h;
+    int w, h, x, y;
     ACCEL acc[8];
     (void)prev; (void)cmd;
 
@@ -1195,8 +1217,9 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmd, int show)
     wc.lpszClassName = "Biblia98Main";
     RegisterClass(&wc);
 
+    fit_window(&x, &y, &w, &h);
     CreateWindow("Biblia98Main", APP_TITLE " - Almeida Corrigida Fiel", WS_OVERLAPPEDWINDOW,
-                 CW_USEDEFAULT, CW_USEDEFAULT, w, h, NULL, build_menu(), inst, NULL);
+                 x, y, w, h, NULL, build_menu(), inst, NULL);
     if (g_icon_sm) SendMessage(g_hwnd, WM_SETICON, ICON_SMALL, (LPARAM)g_icon_sm);
     open_chapter(g_bk, g_ch, 0);
     ShowWindow(g_hwnd, show);
