@@ -89,6 +89,28 @@ The data uses `CP850` for Portuguese text. If accents look wrong, switch to code
 - `CHCP 850`
 - `KEYB BR 850`
 
+### Windows 98 version (WIN98/)
+
+`WIN98/BIBLIA98.EXE` is a native Windows 95/98/ME reader built from the same `ACF.*` files. It's about 56 KB, written in C89 against plain Win32, and builds with Open Watcom.
+
+![Bíblia 98 - Psalm 23](screenshots/win98-salmo23.png)
+
+- Book and chapter lists, with the text in Times New Roman on a paper-colored page and the interface in MS Sans Serif
+- **Go to** a reference with Ctrl+G: `jo 3:16`, `sl 23`, `1co 13:4`, `romanos 8:28`
+- **Search** the whole Bible with Ctrl+F, ignoring case and accents. `amor` matches the whole word; `amor*` also finds amores, amorosa... Click a result to open the chapter, and press Esc to go back to the results.
+- Click a verse to select it. Double-click or Ctrl+C copies it with its reference, and the menu can copy the whole chapter.
+- Ctrl+plus and Ctrl+minus change the text size. The last chapter, text size and window size are saved in `BIBLIA98.INI`.
+
+| Search | About |
+|---|---|
+| ![Search](screenshots/win98-busca.png) | ![About](screenshots/win98-sobre.png) |
+
+**Run:** put `BIBLIA98.EXE` in the same folder as `ACF.MET`, `ACF.IDX` and `ACF.DAT`. Run straight from the repository, it also looks in `..\`. The text is converted from CP850 to Windows-1252 when the files load, so the data files are the same ones the DOS version uses.
+
+**Build:** `BUILDOW.BAT` (Open Watcom on Windows 98), `BUILD.BAT` (Dev-C++ / GCC), or `WATCOM=/path/to/open-watcom-v2 WIN98/build.sh` on Linux. `BIBLIA98.C` is saved in Windows-1252 so that it opens correctly in Notepad on 98. `mkicon.py` and `mktab.py` generate the icon and `TABELAS.H`.
+
+The screenshots come from Wine.
+
 ## Português
 
 Leitor da Bíblia ACF para DOS, feito em Turbo Pascal e pensado para ambientes texto como DOSBox-X e FreeDOS.
@@ -177,6 +199,24 @@ O `START.BAT` já aplica:
 
 - `CHCP 850`
 - `KEYB BR 850`
+
+### Versão Windows 98 (WIN98/)
+
+O `WIN98/BIBLIA98.EXE` é um leitor nativo para Windows 95/98/ME que usa os mesmos arquivos `ACF.*`. Tem uns 56 KB, é escrito em C89 com Win32 puro e compila no Open Watcom.
+
+![Bíblia 98 - João 3](screenshots/win98-joao3.png)
+
+- Listas de livros e capítulos, com o texto em Times New Roman numa página cor de papel e a interface em MS Sans Serif
+- **Ir para** uma referência com Ctrl+G: `jo 3:16`, `sl 23`, `1co 13:4`, `romanos 8:28`
+- **Buscar** na Bíblia toda com Ctrl+F, sem diferenciar maiúsculas nem acentos. `amor` acha a palavra inteira; `amor*` acha também amores, amorosa... Clique num resultado para abrir o capítulo e use Esc para voltar à busca.
+- Clique num versículo para marcá-lo. Duplo clique ou Ctrl+C copia o texto com a referência, e pelo menu dá para copiar o capítulo inteiro.
+- Ctrl+mais e Ctrl+menos mudam o tamanho da letra. O último capítulo, o tamanho da letra e o tamanho da janela ficam guardados no `BIBLIA98.INI`.
+
+**Rodar:** ponha o `BIBLIA98.EXE` na mesma pasta do `ACF.MET`, `ACF.IDX` e `ACF.DAT`. Rodando direto do repositório, ele também procura em `..\`. O texto é convertido de CP850 para Windows-1252 quando os arquivos carregam, então os arquivos de dados são os mesmos da versão DOS.
+
+**Compilar:** `BUILDOW.BAT` (Open Watcom no Windows 98), `BUILD.BAT` (Dev-C++ / GCC) ou `WATCOM=/caminho/open-watcom-v2 WIN98/build.sh` no Linux. O `BIBLIA98.C` está em Windows-1252 para abrir certo no Bloco de Notas do 98. O `mkicon.py` e o `mktab.py` geram o ícone e o `TABELAS.H`.
+
+As imagens foram feitas no Wine.
 
 ## Licença / License
 
