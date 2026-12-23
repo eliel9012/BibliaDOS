@@ -95,6 +95,10 @@ The data uses `CP850` for Portuguese text. If accents look wrong, switch to code
 
 ![Bíblia 98 - Psalm 23](screenshots/win98-salmo23.png)
 
+![Bíblia 98 - 1 Peter 2:5, with the corrected text](screenshots/win98-1pedro2.png)
+
+Version 2.0.1 corrects typing errors in more than 160 verses of the ACF text (wrong letters, stray digits, missing spaces). The DOS version uses the same files.
+
 | Search | Bookmarks |
 |---|---|
 | ![Search](screenshots/win98-busca.png) | ![Bookmarks](screenshots/win98-marcadores.png) |
@@ -210,6 +214,10 @@ O `START.BAT` já aplica:
 O `WIN98/BIBLIA98.EXE` é um leitor nativo para Windows 95, 98 e ME que usa os mesmos arquivos `ACF.*`. São uns 65 KB em C89, só com Win32 e os controles comuns do Windows. O `WIN98/NTPPC/BIBLIA98.EXE` é o mesmo programa para Windows NT 4.0 em **PowerPC**.
 
 ![Bíblia 98 - Salmo 23](screenshots/win98-salmo23.png)
+
+![Bíblia 98 - 1 Pedro 2:5, com o texto corrigido](screenshots/win98-1pedro2.png)
+
+A versão 2.0.1 corrige erros de digitação em mais de 160 versículos do texto da ACF (letras trocadas, algarismos soltos, espaços que faltavam). A versão DOS usa os mesmos arquivos.
 
 | Busca | Marcadores |
 |---|---|
