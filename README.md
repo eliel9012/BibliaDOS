@@ -2,39 +2,65 @@
 
 ## English
 
-ACF Bible reader for DOS, written in Turbo Pascal and designed for text-mode environments such as DOSBox-X and FreeDOS.
+### Downloads
 
-![Books screen](screenshots/tela-livros.png)
+| System | Version | File |
+| --- | --- | --- |
+| MS-DOS, FreeDOS | Bíblia DOS 2.0 | [BibliaDOS-2.0.zip](https://github.com/eliel9012/BibliaDOS/releases/download/dos-v2.0/BibliaDOS-2.0.zip) |
+| Windows 95, 98, ME | Bíblia 98 2.0.1 | [Biblia98-2.0.1.zip](https://github.com/eliel9012/BibliaDOS/releases/download/v2.0.1/Biblia98-2.0.1.zip) |
+| Windows NT 4.0 PowerPC | Bíblia 98 2.0.1 | [Biblia98-2.0.1-NT4-PowerPC.zip](https://github.com/eliel9012/BibliaDOS/releases/download/v2.0.1/Biblia98-2.0.1-NT4-PowerPC.zip) |
+
+ACF Bible reader for MS-DOS and FreeDOS, written in Turbo Pascal 5.5. Version 2.0.
+
+![Start screen](screenshots/dos-inicio.png)
+
+![Psalm 23](screenshots/dos-leitura.png)
+
+![Search results](screenshots/dos-resultados.png)
 
 ### Features
 
-- text-mode Bible reader for DOS
-- binary content files optimized for old environments
-- direct navigation by book, chapter, and verse
-- support for CP850 Portuguese text
+- text-mode reader, 80x25, with menus, status bar and help (`F1`)
+- search by one or more words, ignoring case and accents, with word suggestions while typing
+- up to 100 bookmarks, and the program reopens at the last verse read
+- jump to any reference: `jo 3 16`, `1co 13:4`, `genesis 1`
+- correct Portuguese accents on EGA and VGA without `CHCP` or `KEYB`; on CGA, MDA and Hercules, letters missing from the card are shown without the accent
+- runs from any folder and from read-only disks (there, bookmarks last until you quit)
+- clear messages when a data file is missing, truncated or does not match the others
+
+![Books](screenshots/dos-livros.png)
+
+![Chapters](screenshots/dos-capitulos.png)
+
+![Search](screenshots/dos-buscar.png)
+
+![Bookmarks](screenshots/dos-marcadores.png)
+
+![Help](screenshots/dos-ajuda.png)
+
+### Requirements
+
+The executable uses only 8086 instructions and text mode: CGA, MDA, Hercules, EGA or VGA. The files need about 5 MB on disk. Tested in QEMU (486, VGA, FreeDOS 1.4) and DOSBox-X (8086 with CGA, EGA, MDA and Hercules); not yet tested on real hardware.
 
 ### Main Files
 
-- `BIBLIA.PAS`: main Turbo Pascal source
+- `BIBLIA.PAS`: source, in code page 850 (`.gitattributes` converts it, so GitHub shows it correctly)
 - `BIBLIA.EXE`: compiled DOS executable
-- `make_dos_data.py`: generates `ACF.DAT`, `ACF.IDX`, and `ACF.MET`
-- `ACF.DAT`, `ACF.IDX`, `ACF.MET`: Bible data files
-- `START.BAT`: codepage/keyboard setup and launcher
+- `ACF.DAT`, `ACF.IDX`, `ACF.MET`: text and positions, shared with Bíblia 98
+- `ACF.BUS`: word index for the search; without it, everything else still works
+- `BIBLIA.CFG`: bookmarks and last position, created by the program
+- `make_dos_data.py`: generates the `ACF.*` files
+- `START.BAT`: launcher
 - `TP55/`: Turbo Pascal 5.5
 
-### Run in DOSBox-X
-
-Inside DOS:
+### Run
 
 ```dos
-START.BAT
+BIBLIA
+BIBLIA jo 3 16
 ```
 
-Quick file-read test:
-
-```dos
-BIBLIA.EXE /T
-```
+Options: `/437` similar letters instead of the program's own accents, `/850` the screen already uses code page 850, `/M` no colors, `/T` checks every file and exits, `/?` help.
 
 ### Build the EXE
 
@@ -65,29 +91,16 @@ Expected output:
 - `ACF.DAT`
 - `ACF.IDX`
 - `ACF.MET`
+- `ACF.BUS`
 
 `acf_clean.json` is not included in this repository. It must be a UTF-8 JSON list of books, each with `name`, `abbrev` and `chapters` (a list of chapters, each a list of verse strings). The script warns about characters that have no CP850 equivalent (they become `?` in DOS).
 
 ### Main Keys
 
-- `Enter`: select
-- `ESC` or `b`: go back (on the books view it asks before quitting)
-- `q`: quit
-- `F1`: help
-- arrow keys, `PgUp`, `PgDn`: navigate
-- books view: `Left/Right` switches OT/NT columns
-- books view: type `ap 22 1` and press `Enter` to jump directly; abbreviations (`gn`, `hb`, `1co`...) or the start of the book name work, with or without accents (`genesis 1 1`, `exodo 3 14`); `job` = Jó (`jo` = João)
-- reading view: `Left/Right` changes chapter
-- reading view: `g` jumps to verse
-
-### Encoding
-
-The data uses `CP850` for Portuguese text. If accents look wrong, switch to codepage 850.
-
-`START.BAT` already applies:
-
-- `CHCP 850`
-- `KEYB BR 850`
+- anywhere: `F1` help, `F2` books, `F3` search, `F4` bookmarks, `Esc` back, `Alt-X` quit (asks first)
+- reading: `Up/Down` verse, `Left/Right` chapter, `PgUp/PgDn` page, `Home/End`, `M` or `F5` bookmark, `G` or `F6` go to
+- books: arrows and `Enter`, or type a reference; `job` = Jó, `jo` = João
+- search: the last word may be incomplete; use `*` for the others (`bem* paz`)
 
 ### Windows version: Bíblia 98 (WIN98/)
 
@@ -122,39 +135,65 @@ Version 2.0.1 corrects typing errors in more than 160 verses of the ACF text (wr
 
 ## Português
 
-Leitor da Bíblia ACF para DOS, feito em Turbo Pascal e pensado para ambientes texto como DOSBox-X e FreeDOS.
+### Downloads
 
-![Tela de livros](screenshots/tela-livros.png)
+| Sistema | Versão | Arquivo |
+| --- | --- | --- |
+| MS-DOS, FreeDOS | Bíblia DOS 2.0 | [BibliaDOS-2.0.zip](https://github.com/eliel9012/BibliaDOS/releases/download/dos-v2.0/BibliaDOS-2.0.zip) |
+| Windows 95, 98, ME | Bíblia 98 2.0.1 | [Biblia98-2.0.1.zip](https://github.com/eliel9012/BibliaDOS/releases/download/v2.0.1/Biblia98-2.0.1.zip) |
+| Windows NT 4.0 PowerPC | Bíblia 98 2.0.1 | [Biblia98-2.0.1-NT4-PowerPC.zip](https://github.com/eliel9012/BibliaDOS/releases/download/v2.0.1/Biblia98-2.0.1-NT4-PowerPC.zip) |
+
+Leitor da Bíblia ACF para MS-DOS e FreeDOS, feito em Turbo Pascal 5.5. Versão 2.0.
+
+![Tela inicial](screenshots/dos-inicio.png)
+
+![Salmo 23](screenshots/dos-leitura.png)
+
+![Resultados da busca](screenshots/dos-resultados.png)
 
 ### Funcionalidades
 
-- leitor bíblico em modo texto para DOS
-- arquivos binários de conteúdo otimizados para ambientes antigos
-- navegação direta por livro, capítulo e verso
-- suporte a texto em português com CP850
+- leitor em modo texto, 80x25, com menus, barra de teclas e ajuda (`F1`)
+- busca por uma ou mais palavras, sem diferenciar maiúsculas nem acentos, com sugestões enquanto se digita
+- até 100 marcadores, e o programa reabre no último versículo lido
+- vai direto a uma referência: `jo 3 16`, `1co 13:4`, `genesis 1`
+- acentos certos em EGA e VGA sem `CHCP` nem `KEYB`; em CGA, MDA e Hercules, as letras que a placa não tem aparecem sem acento
+- roda de qualquer pasta e de disco só de leitura (nele, os marcadores valem até sair)
+- mensagens claras quando um arquivo falta, está cortado ou não combina com os outros
+
+![Livros](screenshots/dos-livros.png)
+
+![Capítulos](screenshots/dos-capitulos.png)
+
+![Busca](screenshots/dos-buscar.png)
+
+![Marcadores](screenshots/dos-marcadores.png)
+
+![Ajuda](screenshots/dos-ajuda.png)
+
+### Requisitos
+
+O executável usa só instruções do 8086 e modo texto: CGA, MDA, Hercules, EGA ou VGA. Os arquivos ocupam cerca de 5 MB. Testado no QEMU (486, VGA, FreeDOS 1.4) e no DOSBox-X (8086 com CGA, EGA, MDA e Hercules); ainda não testado em máquina real.
 
 ### Arquivos Principais
 
-- `BIBLIA.PAS`: fonte principal em Turbo Pascal
+- `BIBLIA.PAS`: fonte, na página de código 850 (o `.gitattributes` converte, e o GitHub mostra certo)
 - `BIBLIA.EXE`: executável DOS compilado
-- `make_dos_data.py`: gera `ACF.DAT`, `ACF.IDX` e `ACF.MET`
-- `ACF.DAT`, `ACF.IDX`, `ACF.MET`: arquivos de dados da Bíblia
-- `START.BAT`: configuração de codepage/teclado e inicialização
+- `ACF.DAT`, `ACF.IDX`, `ACF.MET`: texto e posições, os mesmos da Bíblia 98
+- `ACF.BUS`: índice de palavras da busca; sem ele, o resto funciona
+- `BIBLIA.CFG`: marcadores e última posição, criado pelo programa
+- `make_dos_data.py`: gera os arquivos `ACF.*`
+- `START.BAT`: inicialização
 - `TP55/`: Turbo Pascal 5.5
 
-### Rodar no DOSBox-X
-
-Dentro do DOS:
+### Rodar
 
 ```dos
-START.BAT
+BIBLIA
+BIBLIA jo 3 16
 ```
 
-Teste rápido de leitura:
-
-```dos
-BIBLIA.EXE /T
-```
+Opções: `/437` letras parecidas em vez dos acentos do programa, `/850` a tela já usa a página 850, `/M` sem cores, `/T` confere todos os arquivos e sai, `/?` ajuda.
 
 ### Compilar o EXE
 
@@ -185,29 +224,16 @@ Saída esperada:
 - `ACF.DAT`
 - `ACF.IDX`
 - `ACF.MET`
+- `ACF.BUS`
 
 O `acf_clean.json` não está neste repositório. Ele deve ser uma lista JSON (UTF-8) de livros, cada um com `name`, `abbrev` e `chapters` (lista de capítulos, cada um uma lista de versos). O script avisa sobre caracteres sem equivalente em CP850 (que virariam `?` no DOS).
 
 ### Teclas Principais
 
-- `Enter`: selecionar
-- `ESC` ou `b`: voltar (na tela de livros, pergunta antes de sair)
-- `q`: sair
-- `F1`: ajuda
-- setas, `PgUp`, `PgDn`: navegar
-- tela de livros: `Left/Right` alterna entre colunas VT/NT
-- tela de livros: digite `ap 22 1` e pressione `Enter` para ir direto; vale abreviação (`gn`, `hb`, `1co`...) ou o começo do nome, com ou sem acento (`genesis 1 1`, `exodo 3 14`); `job` = Jó (`jo` = João)
-- tela de leitura: `Left/Right` muda de capítulo
-- tela de leitura: `g` vai para o verso
-
-### Codificação
-
-Os dados usam `CP850` para texto em português. Se os acentos aparecerem errados, mude para a codepage 850.
-
-O `START.BAT` já aplica:
-
-- `CHCP 850`
-- `KEYB BR 850`
+- em qualquer tela: `F1` ajuda, `F2` livros, `F3` busca, `F4` marcadores, `Esc` volta, `Alt-X` sai (pergunta antes)
+- leitura: `Cima/Baixo` versículo, `Esquerda/Direita` capítulo, `PgUp/PgDn` página, `Home/End`, `M` ou `F5` marca, `G` ou `F6` vai para
+- livros: setas e `Enter`, ou digite uma referência; `job` = Jó, `jo` = João
+- busca: a última palavra pode ficar pela metade; nas outras, use `*` (`bem* paz`)
 
 ### Versão Windows: Bíblia 98 (WIN98/)
 

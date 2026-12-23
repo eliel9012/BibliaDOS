@@ -7,14 +7,24 @@ Saida (binario):
   - ACF.DAT : registros (uint16 length + bytes do verso em CP850)
   - ACF.IDX : uint32 offsets (um por verso) apontando para o inicio do registro em ACF.DAT
   - ACF.MET : metadados (nomes/abrevs + contagem de capitulos/versos)
+  - ACF.BUS : indice de palavras para a busca (so o leitor DOS usa)
 
-O programa DOS le esses 3 arquivos para navegar por livro/capitulo/verso.
+O programa DOS le esses arquivos para navegar por livro/capitulo/verso e buscar.
+
+ACF.BUS (numeros em little-endian):
+  cabecalho de 512 bytes: "ACFBUS", byte versao (1), byte 0, uint32 total de versos, uint16 total de blocos,
+  uint16 total de palavras
+  blocos de 512 bytes, em ordem alfabetica; cada palavra: byte tamanho, letras (A-Z e 0-9, sem acento),
+  uint16 total de versos, uint32 posicao da lista no arquivo; tamanho 0 = fim do bloco
+  listas: diferenca - 1 para o verso anterior (o primeiro conta a partir de -1), 1 byte se < 128,
+  senao 2 bytes (bit 7 ligado no primeiro, que e o mais alto)
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import struct
 import sys
 import unicodedata
@@ -64,6 +74,45 @@ def _load_json(path: Path) -> Any:
         return json.load(f)
 
 
+def fold(s: str) -> str:
+    """Maiusculas sem acento, como a rotina Fold do BIBLIA.PAS."""
+    return "".join(c for c in unicodedata.normalize("NFD", s) if not unicodedata.combining(c)).upper()
+
+
+def search_index(verses: list[str]) -> bytes:
+    where: dict[str, list[int]] = {}
+    for i, text in enumerate(verses):
+        for w in set(re.findall(r"[A-Z0-9]+", fold(text))):
+            where.setdefault(w, []).append(i)
+    words = sorted(where)
+    at: dict[str, int] = {}
+    lists = bytearray()
+    for w in words:
+        at[w] = len(lists)
+        last = -1
+        for v in where[w]:
+            d = v - last - 1
+            assert d < 32768
+            lists += bytes([d]) if d < 128 else bytes([d >> 8 | 128, d & 255])
+            last = v
+    blocks: list[list[str]] = [[]]
+    size = 0
+    for w in words:
+        n = 1 + len(w) + 6
+        if size + n > 511:
+            blocks.append([])
+            size = 0
+        blocks[-1].append(w)
+        size += n
+    base = 512 * (1 + len(blocks))
+    head = b"ACFBUS" + struct.pack("<BBIHH", 1, 0, len(verses), len(blocks), len(words))
+    data = bytearray(head.ljust(512, b"\0"))
+    for b in blocks:
+        e = b"".join(bytes([len(w)]) + w.encode("ascii") + struct.pack("<HI", len(where[w]), base + at[w]) for w in b)
+        data += e.ljust(512, b"\0")
+    return bytes(data + lists)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument(
@@ -102,6 +151,7 @@ def main(argv: list[str] | None = None) -> int:
         return 3
 
     offsets: list[int] = []
+    texts: list[str] = []
     # (name_bytes, abbrev_bytes, chap_count, verse_counts)
     books_meta: list[tuple[bytes, bytes, int, list[int]]] = []
 
@@ -145,6 +195,7 @@ def main(argv: list[str] | None = None) -> int:
                             file=sys.stderr,
                         )
                         return 7
+                    texts.append(text)
                     offsets.append(dat.tell())
                     dat.write(struct.pack("<H", len(b)))
                     dat.write(b)
@@ -154,6 +205,8 @@ def main(argv: list[str] | None = None) -> int:
     with idx_path.open("wb") as idx:
         for off in offsets:
             idx.write(struct.pack("<I", off))
+
+    (outdir / "ACF.BUS").write_bytes(search_index(texts))
 
     total_books = len(books_meta)
     total_chaps = sum(ch for _, _, ch, _ in books_meta)
@@ -184,7 +237,7 @@ def main(argv: list[str] | None = None) -> int:
     print("  Capitulos:", total_chaps)
     print("  Versos   :", total_verses)
     print("  Encoding :", enc)
-    print("  Arquivos :", dat_path.name, idx_path.name, met_path.name)
+    print("  Arquivos :", dat_path.name, idx_path.name, met_path.name, "ACF.BUS")
     if _UNMAPPED:
         print(f"AVISO: {len(_UNMAPPED)} caractere(s) sem equivalente em {enc} viraram '?':", file=sys.stderr)
         for ch, where in sorted(_UNMAPPED.items()):

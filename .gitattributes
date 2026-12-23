@@ -1,0 +1,6 @@
+# Codigo do DOS na pagina 850; o Git guarda em UTF-8
+BIBLIA.PAS text working-tree-encoding=CP850 eol=crlf
+START.BAT text eol=crlf
+ACF.* binary
+*.EXE binary
+TP55/* binary
