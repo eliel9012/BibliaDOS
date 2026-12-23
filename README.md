@@ -12,11 +12,13 @@
 
 ACF Bible reader for MS-DOS and FreeDOS, written in Turbo Pascal 5.5. Version 2.0.
 
-![Start screen](screenshots/dos-inicio.png)
+| Color | Black and white |
+| --- | --- |
+| ![Start screen](screenshots/dos-inicio.png) | ![Start screen, black and white](screenshots/dos-pb-inicio.png) |
+| ![Psalm 23](screenshots/dos-leitura.png) | ![Psalm 23, black and white](screenshots/dos-pb-leitura.png) |
+| ![Search results](screenshots/dos-resultados.png) | ![Search results, black and white](screenshots/dos-pb-resultados.png) |
 
-![Psalm 23](screenshots/dos-leitura.png)
-
-![Search results](screenshots/dos-resultados.png)
+MDA and Hercules cards are detected automatically. On a color card with a black and white monitor, run `BIBLIA /M`, as in the pictures on the right.
 
 ### Features
 
@@ -28,15 +30,13 @@ ACF Bible reader for MS-DOS and FreeDOS, written in Turbo Pascal 5.5. Version 2.
 - runs from any folder and from read-only disks (there, bookmarks last until you quit)
 - clear messages when a data file is missing, truncated or does not match the others
 
-![Books](screenshots/dos-livros.png)
-
-![Chapters](screenshots/dos-capitulos.png)
-
-![Search](screenshots/dos-buscar.png)
-
-![Bookmarks](screenshots/dos-marcadores.png)
-
-![Help](screenshots/dos-ajuda.png)
+| Color | Black and white |
+| --- | --- |
+| ![Books](screenshots/dos-livros.png) | ![Books, black and white](screenshots/dos-pb-livros.png) |
+| ![Chapters](screenshots/dos-capitulos.png) | ![Chapters, black and white](screenshots/dos-pb-capitulos.png) |
+| ![Search](screenshots/dos-buscar.png) | ![Search, black and white](screenshots/dos-pb-buscar.png) |
+| ![Bookmarks](screenshots/dos-marcadores.png) | ![Bookmarks, black and white](screenshots/dos-pb-marcadores.png) |
+| ![Help](screenshots/dos-ajuda.png) | ![Help, black and white](screenshots/dos-pb-ajuda.png) |
 
 ### Requirements
 
@@ -145,11 +145,13 @@ Version 2.0.1 corrects typing errors in more than 160 verses of the ACF text (wr
 
 Leitor da Bíblia ACF para MS-DOS e FreeDOS, feito em Turbo Pascal 5.5. Versão 2.0.
 
-![Tela inicial](screenshots/dos-inicio.png)
+| Em cores | Em preto e branco |
+| --- | --- |
+| ![Tela inicial](screenshots/dos-inicio.png) | ![Tela inicial, em preto e branco](screenshots/dos-pb-inicio.png) |
+| ![Salmo 23](screenshots/dos-leitura.png) | ![Salmo 23, em preto e branco](screenshots/dos-pb-leitura.png) |
+| ![Resultados da busca](screenshots/dos-resultados.png) | ![Resultados da busca, em preto e branco](screenshots/dos-pb-resultados.png) |
 
-![Salmo 23](screenshots/dos-leitura.png)
-
-![Resultados da busca](screenshots/dos-resultados.png)
+MDA e Hercules são reconhecidas sozinhas. Numa placa colorida com monitor preto e branco, use `BIBLIA /M`; foi assim que os prints da direita foram feitos.
 
 ### Funcionalidades
 
@@ -161,15 +163,13 @@ Leitor da Bíblia ACF para MS-DOS e FreeDOS, feito em Turbo Pascal 5.5. Versão 
 - roda de qualquer pasta e de disco só de leitura (nele, os marcadores valem até sair)
 - mensagens claras quando um arquivo falta, está cortado ou não combina com os outros
 
-![Livros](screenshots/dos-livros.png)
-
-![Capítulos](screenshots/dos-capitulos.png)
-
-![Busca](screenshots/dos-buscar.png)
-
-![Marcadores](screenshots/dos-marcadores.png)
-
-![Ajuda](screenshots/dos-ajuda.png)
+| Em cores | Em preto e branco |
+| --- | --- |
+| ![Livros](screenshots/dos-livros.png) | ![Livros, em preto e branco](screenshots/dos-pb-livros.png) |
+| ![Capítulos](screenshots/dos-capitulos.png) | ![Capítulos, em preto e branco](screenshots/dos-pb-capitulos.png) |
+| ![Busca](screenshots/dos-buscar.png) | ![Busca, em preto e branco](screenshots/dos-pb-buscar.png) |
+| ![Marcadores](screenshots/dos-marcadores.png) | ![Marcadores, em preto e branco](screenshots/dos-pb-marcadores.png) |
+| ![Ajuda](screenshots/dos-ajuda.png) | ![Ajuda, em preto e branco](screenshots/dos-pb-ajuda.png) |
 
 ### Requisitos
 
