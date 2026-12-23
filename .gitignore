@@ -14,3 +14,7 @@
 # Local validation binary (FreePascal)
 BIBLIA
 __pycache__/
+
+# Bíblia 98
+WIN98/NTPPC/build/
+BIBLIA98.INI

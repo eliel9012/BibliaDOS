@@ -89,27 +89,32 @@ The data uses `CP850` for Portuguese text. If accents look wrong, switch to code
 - `CHCP 850`
 - `KEYB BR 850`
 
-### Windows 98 version (WIN98/)
+### Windows version: Bíblia 98 (WIN98/)
 
-`WIN98/BIBLIA98.EXE` is a native Windows 95/98/ME reader built from the same `ACF.*` files. It's about 56 KB, written in C89 against plain Win32, and builds with Open Watcom.
+`WIN98/BIBLIA98.EXE` is a native reader for Windows 95, 98 and ME, built from the same `ACF.*` files. It's about 65 KB of C89 against plain Win32 and the Windows common controls. `WIN98/NTPPC/BIBLIA98.EXE` is the same program for Windows NT 4.0 on **PowerPC**.
 
 ![Bíblia 98 - Psalm 23](screenshots/win98-salmo23.png)
 
-- Book and chapter lists, with the text in Times New Roman on a paper-colored page and the interface in MS Sans Serif
-- **Go to** a reference with Ctrl+G: `jo 3:16`, `sl 23`, `1co 13:4`, `romanos 8:28`
-- **Search** the whole Bible with Ctrl+F, ignoring case and accents. `amor` matches the whole word; `amor*` also finds amores, amorosa... Click a result to open the chapter, and press Esc to go back to the results.
-- Click a verse to select it. Double-click or Ctrl+C copies it with its reference, and the menu can copy the whole chapter.
-- Ctrl+plus and Ctrl+minus change the text size. The last chapter, text size and window size are saved in `BIBLIA98.INI`.
-
-| Search | About |
+| Search | Bookmarks |
 |---|---|
-| ![Search](screenshots/win98-busca.png) | ![About](screenshots/win98-sobre.png) |
+| ![Search](screenshots/win98-busca.png) | ![Bookmarks](screenshots/win98-marcadores.png) |
 
-**Run:** put `BIBLIA98.EXE` in the same folder as `ACF.MET`, `ACF.IDX` and `ACF.DAT`. Run straight from the repository, it also looks in `..\`. The text is converted from CP850 to Windows-1252 when the files load, so the data files are the same ones the DOS version uses.
+| Windows NT 4.0 PowerPC | About |
+|---|---|
+| ![Windows NT 4.0 PowerPC](screenshots/win98-nt4-powerpc.png) | ![About](screenshots/win98-sobre.png) |
 
-**Build:** `BUILDOW.BAT` (Open Watcom on Windows 98), `BUILD.BAT` (Dev-C++ / GCC), or `WATCOM=/path/to/open-watcom-v2 WIN98/build.sh` on Linux. `BIBLIA98.C` is saved in Windows-1252 so that it opens correctly in Notepad on 98. `mkicon.py` and `mktab.py` generate the icon and `TABELAS.H`.
+- **Books**: book and chapter lists, and a **go to** box (Ctrl+G) that understands `jo 3:16`, `sl 23`, `1co 13:4-7` and `romanos 8:28`.
+- **Search** (Ctrl+F): ignores case and accents. Several words must all be in the verse, `"no princípio"` finds the exact phrase, and `amor*` also finds amores and amorosa. Search the whole Bible, one Testament or the open book. The results stay beside the text, the words found are highlighted, and F3 goes to the next result.
+- **Bookmarks** (Ctrl+D): a red ribbon marks the verse in the margin, and the Marcadores tab lists them.
+- **Copy** (Ctrl+C or double-click): copies the selected verses with their reference. Shift+click selects several; the menu copies the whole chapter.
+- **Back and forward** through the chapters you visited, adjustable text size (Ctrl+plus and Ctrl+minus) and a movable divider.
+- The last verse, bookmarks, text size and window position are saved in `BIBLIA98.INI`. It fits a 640x480 screen with 256 colors.
 
-The screenshots come from Wine.
+**Run:** put `BIBLIA98.EXE` in the same folder as `ACF.MET`, `ACF.IDX` and `ACF.DAT`. The x86 version also looks in `..\`, so it runs straight from the repository. The text is converted from CP850 to Windows-1252 when the files load, so the data files are the same ones the DOS version uses.
+
+**Build:** `BUILDOW.BAT` (Open Watcom on Windows 98), `BUILD.BAT` (Dev-C++ / GCC), or `WATCOM=/path/to/open-watcom-v2 WIN98/build.sh` on Linux or macOS. The PowerPC version uses `WIN98/NTPPC/build.sh`, which needs Docker (devkitPPC's GCC), Python 3 and Open Watcom's Windows headers. `BIBLIA98.C` is saved in Windows-1252 so that it opens correctly in Notepad on 98. `mkart.py` draws the icon and the toolbar pictures, and `mktab.py` generates `TABELAS.H`.
+
+**Tested** in emulators: Windows 95 OSR 2.1 (800x600, and 640x480 with 256 colors) and Windows NT 4.0 PowerPC. Version 2.0 has not been tried yet on Windows 98/ME, on NT for Intel or on real hardware, and the two `.BAT` builds were not run.
 
 ## Português
 
@@ -200,23 +205,32 @@ O `START.BAT` já aplica:
 - `CHCP 850`
 - `KEYB BR 850`
 
-### Versão Windows 98 (WIN98/)
+### Versão Windows: Bíblia 98 (WIN98/)
 
-O `WIN98/BIBLIA98.EXE` é um leitor nativo para Windows 95/98/ME que usa os mesmos arquivos `ACF.*`. Tem uns 56 KB, é escrito em C89 com Win32 puro e compila no Open Watcom.
+O `WIN98/BIBLIA98.EXE` é um leitor nativo para Windows 95, 98 e ME que usa os mesmos arquivos `ACF.*`. São uns 65 KB em C89, só com Win32 e os controles comuns do Windows. O `WIN98/NTPPC/BIBLIA98.EXE` é o mesmo programa para Windows NT 4.0 em **PowerPC**.
 
-![Bíblia 98 - João 3](screenshots/win98-joao3.png)
+![Bíblia 98 - Salmo 23](screenshots/win98-salmo23.png)
 
-- Listas de livros e capítulos, com o texto em Times New Roman numa página cor de papel e a interface em MS Sans Serif
-- **Ir para** uma referência com Ctrl+G: `jo 3:16`, `sl 23`, `1co 13:4`, `romanos 8:28`
-- **Buscar** na Bíblia toda com Ctrl+F, sem diferenciar maiúsculas nem acentos. `amor` acha a palavra inteira; `amor*` acha também amores, amorosa... Clique num resultado para abrir o capítulo e use Esc para voltar à busca.
-- Clique num versículo para marcá-lo. Duplo clique ou Ctrl+C copia o texto com a referência, e pelo menu dá para copiar o capítulo inteiro.
-- Ctrl+mais e Ctrl+menos mudam o tamanho da letra. O último capítulo, o tamanho da letra e o tamanho da janela ficam guardados no `BIBLIA98.INI`.
+| Busca | Marcadores |
+|---|---|
+| ![Busca](screenshots/win98-busca.png) | ![Marcadores](screenshots/win98-marcadores.png) |
 
-**Rodar:** ponha o `BIBLIA98.EXE` na mesma pasta do `ACF.MET`, `ACF.IDX` e `ACF.DAT`. Rodando direto do repositório, ele também procura em `..\`. O texto é convertido de CP850 para Windows-1252 quando os arquivos carregam, então os arquivos de dados são os mesmos da versão DOS.
+| Windows NT 4.0 PowerPC | Sobre |
+|---|---|
+| ![Windows NT 4.0 PowerPC](screenshots/win98-nt4-powerpc.png) | ![Sobre](screenshots/win98-sobre.png) |
 
-**Compilar:** `BUILDOW.BAT` (Open Watcom no Windows 98), `BUILD.BAT` (Dev-C++ / GCC) ou `WATCOM=/caminho/open-watcom-v2 WIN98/build.sh` no Linux. O `BIBLIA98.C` está em Windows-1252 para abrir certo no Bloco de Notas do 98. O `mkicon.py` e o `mktab.py` geram o ícone e o `TABELAS.H`.
+- **Livros**: listas de livros e capítulos, e um campo **ir para** (Ctrl+G) que entende `jo 3:16`, `sl 23`, `1co 13:4-7` e `romanos 8:28`.
+- **Busca** (Ctrl+F): não diferencia maiúsculas nem acentos. Com várias palavras, todas têm de estar no versículo; `"no princípio"` acha a frase exata; `amor*` acha também amores e amorosa. Dá para buscar na Bíblia toda, num Testamento ou no livro aberto. Os resultados ficam ao lado do texto, as palavras achadas ficam destacadas e o F3 vai para o próximo.
+- **Marcadores** (Ctrl+D): uma fita vermelha marca o versículo na margem, e a aba Marcadores mostra a lista.
+- **Copiar** (Ctrl+C ou duplo clique): copia os versículos selecionados com a referência. Shift+clique seleciona vários; o menu copia o capítulo inteiro.
+- **Voltar e avançar** pelos capítulos visitados, tamanho da letra ajustável (Ctrl+mais e Ctrl+menos) e divisória móvel.
+- O último versículo, os marcadores, o tamanho da letra e a posição da janela ficam no `BIBLIA98.INI`. Cabe numa tela de 640x480 com 256 cores.
 
-As imagens foram feitas no Wine.
+**Rodar:** ponha o `BIBLIA98.EXE` na mesma pasta do `ACF.MET`, `ACF.IDX` e `ACF.DAT`. A versão x86 também procura em `..\`, então roda direto do repositório. O texto é convertido de CP850 para Windows-1252 quando os arquivos carregam, então os arquivos de dados são os mesmos da versão DOS.
+
+**Compilar:** `BUILDOW.BAT` (Open Watcom no Windows 98), `BUILD.BAT` (Dev-C++ / GCC) ou `WATCOM=/caminho/open-watcom-v2 WIN98/build.sh` no Linux ou no macOS. A versão PowerPC usa o `WIN98/NTPPC/build.sh`, que precisa de Docker (o GCC do devkitPPC), Python 3 e os cabeçalhos do Windows que vêm no Open Watcom. O `BIBLIA98.C` está em Windows-1252 para abrir certo no Bloco de Notas do 98. O `mkart.py` desenha o ícone e as figuras da barra de ferramentas, e o `mktab.py` gera o `TABELAS.H`.
+
+**Testado** em emuladores: Windows 95 OSR 2.1 (800x600, e 640x480 com 256 cores) e Windows NT 4.0 PowerPC. A versão 2.0 ainda não rodou no Windows 98/ME, no NT para Intel nem em máquina de verdade, e as duas compilações por `.BAT` não foram executadas.
 
 ## Licença / License
 
